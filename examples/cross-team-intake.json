@@ -1,0 +1,20 @@
+{
+  "title": "Cross-Team Intake — Current State",
+  "nodes": [
+    { "id": "requesters", "label": "Requesting Team", "kind": "people", "note": "Used to rely on informal asks" },
+    { "id": "intake_form", "label": "Intake Form", "kind": "new", "note": "Short, mapped 1:1 to legacy columns" },
+    { "id": "tracking", "label": "Tracking Workspace", "kind": "new", "note": "Neutral middle layer" },
+    { "id": "legacy_sheet", "label": "Legacy Sheet (70 cols)", "kind": "legacy", "note": "Left completely alone" },
+    { "id": "legacy_form", "label": "Legacy Form", "kind": "legacy", "note": "Old habit, not policed" },
+    { "id": "ops", "label": "Operations Team", "kind": "people", "note": "Works their own sheet, their own way" }
+  ],
+  "edges": [
+    { "from": "requesters", "to": "intake_form", "label": "single intake point" },
+    { "from": "intake_form", "to": "tracking", "label": "submit" },
+    { "from": "tracking", "to": "legacy_sheet", "label": "row copied", "style": "one-way" },
+    { "from": "legacy_sheet", "to": "tracking", "label": "status sync, 3 cols", "style": "one-way" },
+    { "from": "legacy_form", "to": "legacy_sheet", "label": "old habit" },
+    { "from": "legacy_form", "to": "tracking", "label": "caught by trigger", "style": "fallback" },
+    { "from": "legacy_sheet", "to": "ops", "label": "assignments" }
+  ]
+}

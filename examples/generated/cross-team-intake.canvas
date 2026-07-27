@@ -1,0 +1,132 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "text": "# Cross-Team Intake \u2014 Current State",
+   "x": -40,
+   "y": -180,
+   "width": 640,
+   "height": 80,
+   "color": "6"
+  },
+  {
+   "id": "requesters",
+   "type": "text",
+   "text": "\ud83d\udc64 **Requesting Team**\nUsed to rely on informal asks",
+   "x": 0,
+   "y": 0,
+   "width": 280,
+   "height": 130,
+   "color": "5"
+  },
+  {
+   "id": "intake_form",
+   "type": "text",
+   "text": "\ud83d\udfe2 **Intake Form**\nShort, mapped 1:1 to legacy columns",
+   "x": 440,
+   "y": 0,
+   "width": 280,
+   "height": 130,
+   "color": "4"
+  },
+  {
+   "id": "tracking",
+   "type": "text",
+   "text": "\ud83d\udfe2 **Tracking Workspace**\nNeutral middle layer",
+   "x": 880,
+   "y": 0,
+   "width": 280,
+   "height": 130,
+   "color": "4"
+  },
+  {
+   "id": "legacy_sheet",
+   "type": "text",
+   "text": "\ud83d\udfe0 **Legacy Sheet (70 cols)**\nLeft completely alone",
+   "x": 440,
+   "y": 200,
+   "width": 280,
+   "height": 130,
+   "color": "2"
+  },
+  {
+   "id": "legacy_form",
+   "type": "text",
+   "text": "\ud83d\udfe0 **Legacy Form**\nOld habit, not policed",
+   "x": 0,
+   "y": 200,
+   "width": 280,
+   "height": 130,
+   "color": "2"
+  },
+  {
+   "id": "ops",
+   "type": "text",
+   "text": "\ud83d\udc64 **Operations Team**\nWorks their own sheet, their own way",
+   "x": 880,
+   "y": 200,
+   "width": 280,
+   "height": 130,
+   "color": "5"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "requesters",
+   "fromSide": "right",
+   "toNode": "intake_form",
+   "toSide": "left",
+   "label": "single intake point"
+  },
+  {
+   "id": "e1",
+   "fromNode": "intake_form",
+   "fromSide": "right",
+   "toNode": "tracking",
+   "toSide": "left",
+   "label": "submit"
+  },
+  {
+   "id": "e2",
+   "fromNode": "tracking",
+   "fromSide": "left",
+   "toNode": "legacy_sheet",
+   "toSide": "right",
+   "label": "row copied (one-way)"
+  },
+  {
+   "id": "e3",
+   "fromNode": "legacy_sheet",
+   "fromSide": "right",
+   "toNode": "tracking",
+   "toSide": "left",
+   "label": "status sync, 3 cols (one-way)"
+  },
+  {
+   "id": "e4",
+   "fromNode": "legacy_form",
+   "fromSide": "right",
+   "toNode": "legacy_sheet",
+   "toSide": "left",
+   "label": "old habit"
+  },
+  {
+   "id": "e5",
+   "fromNode": "legacy_form",
+   "fromSide": "right",
+   "toNode": "tracking",
+   "toSide": "left",
+   "label": "caught by trigger (fallback)"
+  },
+  {
+   "id": "e6",
+   "fromNode": "legacy_sheet",
+   "fromSide": "right",
+   "toNode": "ops",
+   "toSide": "left",
+   "label": "assignments"
+  }
+ ]
+}
